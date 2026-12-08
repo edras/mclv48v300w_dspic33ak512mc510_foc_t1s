@@ -1,0 +1,165 @@
+{
+  "name": "pyX2Cscope_config",
+  "connection": {
+    "elf_file": "C:\\Users\\M71906\\Projects\\dspic33ak512_foc_t1s\\out\\AK512_FOC_T1S\\default.elf",
+    "interface": "tcp",
+    "port": "AUTO",
+    "baud_rate": 115200,
+    "host": "192.168.0.100",
+    "tcp_port": 12666,
+    "can_bustype": "pcan_usb",
+    "can_channel": 1,
+    "can_baud_rate": 500000,
+    "can_id_tx": 2033,
+    "can_id_rx": 2032,
+    "can_mode": "standard",
+    "elf_file_relative": "out\\AK512_FOC_T1S\\default.elf"
+  },
+  "settings": {
+    "update_frequency_hz": 20000.0
+  },
+  "watch": {
+    "period_s": 1.0,
+    "items": [
+      {
+        "name": "mcApp.motorInputs.measurePot",
+        "sfr": false,
+        "live": true,
+        "scaling": 0.0244140625,
+        "offset": 0.0,
+        "unit": "%"
+      },
+      {
+        "name": "mcApp.controlScheme.idq.d",
+        "sfr": false,
+        "live": true,
+        "scaling": 1.0,
+        "offset": 0.0,
+        "unit": ""
+      },
+      {
+        "name": "mcApp.controlScheme.idq.q",
+        "sfr": false,
+        "live": true,
+        "scaling": 1.0,
+        "offset": 0.0,
+        "unit": ""
+      },
+      {
+        "name": "mcApp.controlScheme.ctrlParam.speedRef",
+        "sfr": false,
+        "live": true,
+        "scaling": 1.0,
+        "offset": 0.0,
+        "unit": "RPM"
+      },
+      {
+        "name": "timerFOC",
+        "sfr": false,
+        "live": true,
+        "scaling": 0.001,
+        "offset": 0.0,
+        "unit": "us"
+      },
+      {
+        "name": "DACDAT",
+        "sfr": true,
+        "live": false,
+        "scaling": 1.0,
+        "offset": 0.0,
+        "unit": ""
+      }
+    ]
+  },
+  "scope": {
+    "channels": [
+      {
+        "name": "mcApp.controlScheme.iabc.a",
+        "sfr": false,
+        "gain": 1000.0,
+        "offset": 0.0,
+        "visible": true,
+        "color": ""
+      },
+      {
+        "name": "mcApp.controlScheme.iabc.b",
+        "sfr": false,
+        "gain": 1000.0,
+        "offset": 0.0,
+        "visible": true,
+        "color": ""
+      },
+      {
+        "name": "mcApp.PWMDuty.dutycycle1",
+        "sfr": false,
+        "gain": 0.1,
+        "offset": 0.0,
+        "visible": true,
+        "color": ""
+      },
+      {
+        "name": "mcApp.PWMDuty.dutycycle2",
+        "sfr": false,
+        "gain": 0.1,
+        "offset": 0.0,
+        "visible": true,
+        "color": ""
+      },
+      {
+        "name": "mcApp.PWMDuty.dutycycle3",
+        "sfr": false,
+        "gain": 0.1,
+        "offset": 0.0,
+        "visible": true,
+        "color": ""
+      },
+      {
+        "name": "mcApp.controlScheme.estimator.qTheta",
+        "sfr": false,
+        "gain": 0.05,
+        "offset": -5000.0,
+        "visible": true,
+        "color": ""
+      },
+      {
+        "name": "mcApp.controlScheme.estimator.BEMFAlphaBeta.alpha",
+        "sfr": false,
+        "gain": 100.0,
+        "offset": 0.0,
+        "visible": false,
+        "color": ""
+      },
+      {
+        "name": "mcApp.controlScheme.estimator.BEMFAlphaBeta.beta",
+        "sfr": false,
+        "gain": 100.0,
+        "offset": 0.0,
+        "visible": false,
+        "color": ""
+      }
+    ],
+    "trigger": {
+      "enabled": true,
+      "channel": "mcApp.controlScheme.estimator.qTheta",
+      "level": 0.0,
+      "edge": "rising",
+      "delay": -50
+    },
+    "sample_time": 2
+  },
+  "stream": {
+    "channels": [],
+    "stream_sample_time": 1,
+    "auto_stream_sample_time": true
+  },
+  "dashboard": {
+    "poll_s": 0.1,
+    "widgets": []
+  },
+  "script": {
+    "path": ""
+  },
+  "format": "pyx2cscope-session",
+  "version": 1,
+  "saved_at": "2026-12-04T14:00:01"
+}
