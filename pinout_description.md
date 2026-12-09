@@ -6,7 +6,7 @@
 
 ![Device](https://img.shields.io/badge/device-dsPIC33AK512MC510-blue)
 ![Board](https://img.shields.io/badge/board-MCLV--48V--300W-blue)
-![Updated](https://img.shields.io/badge/updated-2026--07--31-informational)
+![Updated](https://img.shields.io/badge/updated-2026--12--01-informational)
 
 ---
 
@@ -34,10 +34,10 @@
 | `HALL_B` | **RD5** | Input | Hall sensor phase B |
 | `HALL_C` | **RD6** | Input | Hall sensor phase C |
 | `XPRO1_CS` | **RA14** | Output | T1S LAN865x SPI chip select |
-| `XPRO1_INT` | **RB3** | Input | T1S LAN865x IRQ (IOC falling edge) |
-| `XPRO1_RST` | **RG0** | Output | T1S LAN865x hardware reset |
+| `XPRO1_INT` | **RA8** | Input | T1S LAN865x IRQ (IOC falling edge, Change Notice A) |
+| `XPRO1_RST` | **RD9** | Output | T1S LAN865x hardware reset |
 
-> Defined in: `mcc_generated_files/system/pins.h`
+> Defined in: `mcc_generated_files/system/pins.h`. For how these XPRO1 pins are set in MCC Melody, see [mcc_config.md](mcc_config.md#t1s-click-on-xpro1-pin-assignment-in-mcc-melody).
 
 ---
 
@@ -160,12 +160,17 @@ Mode 0, 20 MHz. DMA channel 0 (TX) and DMA channel 1 (RX).
 
 > Defined in: `mcc_generated_files/spi_host/src/spi1.c`
 
-### I2C3 (Fixed silicon pins)
+### I2C1 (Fixed silicon pins) — T1S Click MAC EEPROM
 
-~400 kHz (`I2C3HBRG = I2C3LBRG = 0x66` at 100 MHz peripheral clock).  
+| Signal | Pin | XPRO1 |
+|---|---|---|
+| SDA1 | **RB3** | I2C SDA |
+| SCL1 | **RB4** | I2C SCL |
+
+~400 kHz (`I2C1HBRG = I2C1LBRG = 0x66` at 100 MHz peripheral clock).  
 SCL and SDA are dedicated, non-PPS-remappable pins on the dsPIC33AK512MC510.
 
-> Defined in: `mcc_generated_files/i2c_host/src/i2c3.c`
+> Defined in: `mcc_generated_files/i2c_host/src/i2c1.c`
 
 ---
 
@@ -175,11 +180,11 @@ Bits set to `1` in ANSEL configure the corresponding port pin as analog (disconn
 
 | Register | Value | Analog-mode pins |
 |---|---|---|
-| `ANSELA` | `0x0FFF` | RA0–RA11 |
-| `ANSELB` | `0xFFF7` | RB0–RB15 except **RB3** (kept digital for `XPRO1_INT` IOC) |
+| `ANSELA` | `0x0EFF` | RA0–RA7, RA9–RA11 (**RA8** kept digital for `XPRO1_INT` IOC) |
+| `ANSELB` | `0xFFE7` | RB0–RB2, RB5–RB15 (**RB3/RB4** kept digital for I2C1 SDA1/SCL1) |
 | `ANSELC` | `0x3F27` | RC0–RC2, RC5, RC8–RC13 |
-| `ANSELD` | `0xFF80` | RD7–RD15 |
-| `ANSELE` | `0x0001` | RE0 |
+| `ANSELD` | `0xFC00` | RD10–RD15 (**RD9** kept digital for `XPRO1_RST`) |
+| `ANSELE` | `0x0000` | none |
 | `ANSELF` | `0x0001` | RF0 |
 
 > Defined in: `mcc_generated_files/system/src/pins.c`
@@ -203,7 +208,7 @@ Bits set to `1` in ANSEL configure the corresponding port pin as analog (disconn
 | `mcc_generated_files/opa/src/opa3.c` | OPA3 (Phase C shunt amplifier) |
 | `mcc_generated_files/spi_host/src/spi1.c` | SPI1: Mode 0, 20 MHz, DMA-backed |
 | `mcc_generated_files/uart/src/uart1.c` | UART1: 115200 baud, 8N1 |
-| `mcc_generated_files/i2c_host/src/i2c3.c` | I2C3: ~400 kHz |
+| `mcc_generated_files/i2c_host/src/i2c1.c` | I2C1: ~400 kHz, SDA1 = RB3, SCL1 = RB4 |
 | `mcc_generated_files/dma/src/dma.c` | DMA0 = SPI1 TX, DMA1 = SPI1 RX |
 
 ---
