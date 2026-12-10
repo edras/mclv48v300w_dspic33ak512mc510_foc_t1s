@@ -13,7 +13,7 @@
 */
 
 /*
-© [2026] Microchip Technology Inc. and its subsidiaries.
+ï¿½ [2026] Microchip Technology Inc. and its subsidiaries.
 
     Subject to your compliance with these terms, you may use Microchip 
     software and any derivatives exclusively with Microchip products. 
@@ -77,8 +77,8 @@ struct SPI1_HOST_CONFIG
 static const struct SPI1_HOST_CONFIG config[] = {  
                                         { 
                                             /*Configuration setting for HOST_CONFIG.
-                                            SPI Mode : Mode 0, Sampled at : End, Clock Frequency : 16666.667 kHz*/
-                                            0x5,//SPI1BRG
+                                            SPI Mode : Mode 0, Sampled at : End, Clock Frequency : 20000 kHz*/
+                                            0x4,//SPI1BRG
                                             0x325,//SPI1CON1
                                         },
                                     };

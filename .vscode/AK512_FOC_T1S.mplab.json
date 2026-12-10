@@ -21,11 +21,12 @@
         },
         {
             "name": "dspic33ak_rev0",
-            "id": "conf2",
+            "id": "",
             "device": "dsPIC33AK512MC510",
             "imageType": "application",
             "imagePath": "./out/AK512_FOC_T1S/dspic33ak_rev0.elf",
             "toolProperties": "dspic33ak_rev0_tool",
+            "tool": "Curiosity/Starter Kits (PKOB4)",
             "packs": [
                 {
                     "name": "dsPIC33AK-MC_DFP",
@@ -139,7 +140,8 @@
                 "dsPIC33AK512MC510_MCLV48V300W_T1S/mcc_generated_files/system/src/system.c",
                 "dsPIC33AK512MC510_MCLV48V300W_T1S/mcc_generated_files/system/src/pins.c",
                 "dsPIC33AK512MC510_MCLV48V300W_T1S/mcc_generated_files/uart/src/uart1.c",
-                "dsPIC33AK512MC510_MCLV48V300W_T1S/mcc_generated_files/system/src/reset.c"
+                "dsPIC33AK512MC510_MCLV48V300W_T1S/mcc_generated_files/system/src/reset.c",
+                "dsPIC33AK512MC510_MCLV48V300W_T1S/mcc_generated_files/timer/src/sccp2.c"
             ]
         },
         {
@@ -172,7 +174,8 @@
                 "dsPIC33AK512MC510_rev0_MCLV48V300W_T1S/mcc_generated_files/system/src/system.c",
                 "dsPIC33AK512MC510_rev0_MCLV48V300W_T1S/mcc_generated_files/system/src/pins.c",
                 "dsPIC33AK512MC510_rev0_MCLV48V300W_T1S/mcc_generated_files/uart/src/uart1.c",
-                "dsPIC33AK512MC510_rev0_MCLV48V300W_T1S/mcc_generated_files/system/src/reset.c"
+                "dsPIC33AK512MC510_rev0_MCLV48V300W_T1S/mcc_generated_files/system/src/reset.c",
+                "dsPIC33AK512MC510_rev0_MCLV48V300W_T1S/mcc_generated_files/timer/src/sccp2.c"
             ]
         }
     ]

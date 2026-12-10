@@ -3,6 +3,10 @@
         {
             "reference": "default",
             "toolSerial": "020012202RYN000044"
+        },
+        {
+            "reference": "dspic33ak_rev0",
+            "toolSerial": "020012202RYN000044"
         }
     ]
 }
