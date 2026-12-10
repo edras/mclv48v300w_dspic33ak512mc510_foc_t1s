@@ -13,7 +13,7 @@
 */
 
 /*
-© [2026] Microchip Technology Inc. and its subsidiaries.
+ï¿½ [2026] Microchip Technology Inc. and its subsidiaries.
 
     Subject to your compliance with these terms, you may use Microchip 
     software and any derivatives exclusively with Microchip products. 
@@ -60,6 +60,10 @@ void INTERRUPT_Initialize(void)
     // Priority: 1
     IPC15bits.CNAIP = 1;
     
+    // CNB: Change notice B interrupt
+    // Priority: 1
+    IPC15bits.CNBIP = 1;
+    
     // T1: Timer 1 interrupt
     // Priority: 1
     IPC6bits.T1IP = 1;
@@ -90,6 +94,7 @@ void INTERRUPT_Deinitialize(void)
     IPC9bits.DMA0IP = 4;
     IPC10bits.I2C1IP = 4;
     IPC15bits.CNAIP = 4;
+    IPC15bits.CNBIP = 4;
     IPC6bits.T1IP = 4;
     IPC12bits.U1EVTIP = 4;
     IPC12bits.U1EIP = 4;

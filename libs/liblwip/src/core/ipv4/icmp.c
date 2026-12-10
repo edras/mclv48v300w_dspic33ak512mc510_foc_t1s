@@ -48,6 +48,7 @@
 #include "lwip/ip.h"
 #include "lwip/def.h"
 #include "lwip/stats.h"
+#include "lwip/sys.h"
 
 #include <string.h>
 

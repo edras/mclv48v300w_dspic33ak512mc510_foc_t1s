@@ -14,7 +14,7 @@
 */
 
 /*
-© [2026] Microchip Technology Inc. and its subsidiaries.
+ï¿½ [2026] Microchip Technology Inc. and its subsidiaries.
 
     Subject to your compliance with these terms, you may use Microchip 
     software and any derivatives exclusively with Microchip products. 
@@ -40,6 +40,57 @@
 #include <xc.h>
 
 // Section: Device Pin Macros
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Sets the RA8 GPIO Pin which has a custom name of XPRO1_INT to High
+ * @pre      The RA8 must be set as Output Pin             
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_INT_SetHigh()          (_LATA8 = 1)
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Sets the RA8 GPIO Pin which has a custom name of XPRO1_INT to Low
+ * @pre      The RA8 must be set as Output Pin
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_INT_SetLow()           (_LATA8 = 0)
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Toggles the RA8 GPIO Pin which has a custom name of XPRO1_INT
+ * @pre      The RA8 must be set as Output Pin
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_INT_Toggle()           (_LATA8 ^= 1)
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Reads the value of the RA8 GPIO Pin which has a custom name of XPRO1_INT
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_INT_GetValue()         _RA8
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Configures the RA8 GPIO Pin which has a custom name of XPRO1_INT as Input
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_INT_SetDigitalInput()  (_TRISA8 = 1)
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Configures the RA8 GPIO Pin which has a custom name of XPRO1_INT as Output
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_INT_SetDigitalOutput() (_TRISA8 = 0)
 
 /**
  * @ingroup  pinsdriver
@@ -142,57 +193,6 @@
  * @return   none  
  */
 #define XPRO1_CS_SetDigitalOutput() (_TRISA14 = 0)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Sets the RA8 GPIO Pin which has a custom name of XPRO1_INT to High
- * @pre      The RA8 must be set as Output Pin             
- * @param    none
- * @return   none  
- */
-#define XPRO1_INT_SetHigh()          (_LATA8 = 1)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Sets the RA8 GPIO Pin which has a custom name of XPRO1_INT to Low
- * @pre      The RA8 must be set as Output Pin
- * @param    none
- * @return   none  
- */
-#define XPRO1_INT_SetLow()           (_LATA8 = 0)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Toggles the RA8 GPIO Pin which has a custom name of XPRO1_INT
- * @pre      The RA8 must be set as Output Pin
- * @param    none
- * @return   none  
- */
-#define XPRO1_INT_Toggle()           (_LATA8 ^= 1)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Reads the value of the RA8 GPIO Pin which has a custom name of XPRO1_INT
- * @param    none
- * @return   none  
- */
-#define XPRO1_INT_GetValue()         _RA8
-
-/**
- * @ingroup  pinsdriver
- * @brief    Configures the RA8 GPIO Pin which has a custom name of XPRO1_INT as Input
- * @param    none
- * @return   none  
- */
-#define XPRO1_INT_SetDigitalInput()  (_TRISA8 = 1)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Configures the RA8 GPIO Pin which has a custom name of XPRO1_INT as Output
- * @param    none
- * @return   none  
- */
-#define XPRO1_INT_SetDigitalOutput() (_TRISA8 = 0)
 
 /**
  * @ingroup  pinsdriver
@@ -451,6 +451,57 @@
 
 /**
  * @ingroup  pinsdriver
+ * @brief    Sets the RD9 GPIO Pin which has a custom name of XPRO1_RST to High
+ * @pre      The RD9 must be set as Output Pin             
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_RST_SetHigh()          (_LATD9 = 1)
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Sets the RD9 GPIO Pin which has a custom name of XPRO1_RST to Low
+ * @pre      The RD9 must be set as Output Pin
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_RST_SetLow()           (_LATD9 = 0)
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Toggles the RD9 GPIO Pin which has a custom name of XPRO1_RST
+ * @pre      The RD9 must be set as Output Pin
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_RST_Toggle()           (_LATD9 ^= 1)
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Reads the value of the RD9 GPIO Pin which has a custom name of XPRO1_RST
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_RST_GetValue()         _RD9
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Configures the RD9 GPIO Pin which has a custom name of XPRO1_RST as Input
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_RST_SetDigitalInput()  (_TRISD9 = 1)
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    Configures the RD9 GPIO Pin which has a custom name of XPRO1_RST as Output
+ * @param    none
+ * @return   none  
+ */
+#define XPRO1_RST_SetDigitalOutput() (_TRISD9 = 0)
+
+/**
+ * @ingroup  pinsdriver
  * @brief    Sets the RE0 GPIO Pin which has a custom name of FLT_LATCH to High
  * @pre      The RE0 must be set as Output Pin             
  * @param    none
@@ -655,62 +706,19 @@
 
 /**
  * @ingroup  pinsdriver
- * @brief    Sets the RD9 GPIO Pin which has a custom name of XPRO1_RST to High
- * @pre      The RD9 must be set as Output Pin             
- * @param    none
- * @return   none  
- */
-#define XPRO1_RST_SetHigh()          (_LATD9 = 1)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Sets the RD9 GPIO Pin which has a custom name of XPRO1_RST to Low
- * @pre      The RD9 must be set as Output Pin
- * @param    none
- * @return   none  
- */
-#define XPRO1_RST_SetLow()           (_LATD9 = 0)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Toggles the RD9 GPIO Pin which has a custom name of XPRO1_RST
- * @pre      The RD9 must be set as Output Pin
- * @param    none
- * @return   none  
- */
-#define XPRO1_RST_Toggle()           (_LATD9 ^= 1)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Reads the value of the RD9 GPIO Pin which has a custom name of XPRO1_RST
- * @param    none
- * @return   none  
- */
-#define XPRO1_RST_GetValue()         _RD9
-
-/**
- * @ingroup  pinsdriver
- * @brief    Configures the RD9 GPIO Pin which has a custom name of XPRO1_RST as Input
- * @param    none
- * @return   none  
- */
-#define XPRO1_RST_SetDigitalInput()  (_TRISD9 = 1)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Configures the RD9 GPIO Pin which has a custom name of XPRO1_RST as Output
- * @param    none
- * @return   none  
- */
-#define XPRO1_RST_SetDigitalOutput() (_TRISD9 = 0)
-
-/**
- * @ingroup  pinsdriver
  * @brief    Initializes the PINS module
  * @param    none
  * @return   none  
  */
 void PINS_Initialize(void);
+
+/**
+ * @ingroup  pinsdriver
+ * @brief    This function is callback for  Pin
+ * @param    none
+ * @return   none   
+ */
+void _CallBack(void);
 
 /**
  * @ingroup  pinsdriver
@@ -720,6 +728,14 @@ void PINS_Initialize(void);
  */
 void XPRO1_INT_CallBack(void);
 
+
+/**
+ * @ingroup    pinsdriver
+ * @brief      This function assigns a function pointer with a callback address
+ * @param[in]  InterruptHandler - Address of the callback function 
+ * @return     none  
+ */
+void _SetInterruptHandler(void (* InterruptHandler)(void));
 
 /**
  * @ingroup    pinsdriver

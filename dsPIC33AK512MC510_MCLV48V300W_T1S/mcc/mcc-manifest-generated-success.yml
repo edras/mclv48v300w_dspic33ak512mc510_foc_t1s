@@ -2,17 +2,17 @@
 
 manifest_file_version: 1.0.0
 project: N/A
-creation_date: 2026-10-26T16:15:45.842+01:00[Europe/Prague]
+creation_date: 2026-12-10T17:38:53.964+01:00[Europe/Berlin]
 operating_system: Windows 11
 mcc_mode: VSCodePlugin
 mcc_mode_version: Unknown
 device_name: dsPIC33AK512MC510
 compiler: N/A
-mcc_version: 5.7.1
-mcc_core_version: 5.9.1
-content_manager_version: 7.0.0
+mcc_version: 5.7.2
+mcc_core_version: 5.9.2
+content_manager_version: 7.0.1
 is_mcc_offline: false
-is_using_prerelease_versions: false
+is_using_prerelease_versions: true
 mcc_content_registries: https://registry.npmjs.org/
 device_library: {library_class: com.microchip.mcc.melody.Library, name: Melody, version: 2.10.1}
 packs: {name: N/A, version: N/A}

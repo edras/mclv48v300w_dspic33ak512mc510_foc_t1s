@@ -15,7 +15,7 @@
 */
 
 /*
-© [2026] Microchip Technology Inc. and its subsidiaries.
+ï¿½ [2026] Microchip Technology Inc. and its subsidiaries.
 
     Subject to your compliance with these terms, you may use Microchip 
     software and any derivatives exclusively with Microchip products. 
@@ -105,7 +105,7 @@ struct I2C_OBJECT
 #define I2C_ReceiveEnable() (I2C1CON1bits.RCEN = 1)
 
 // Section: Driver Interface
-const struct I2C_HOST_INTERFACE I2C1_Host = {
+const struct I2C_HOST_INTERFACE I2C_Host = {
     .Initialize = I2C1_Initialize,
     .Deinitialize = I2C1_Deinitialize,
     .Write = I2C1_Write,

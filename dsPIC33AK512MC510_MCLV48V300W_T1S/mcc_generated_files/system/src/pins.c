@@ -13,7 +13,7 @@
 */
 
 /*
-© [2026] Microchip Technology Inc. and its subsidiaries.
+ï¿½ [2026] Microchip Technology Inc. and its subsidiaries.
 
     Subject to your compliance with these terms, you may use Microchip 
     software and any derivatives exclusively with Microchip products. 
@@ -40,6 +40,7 @@
 
 // Section: File specific functions
 static void (*XPRO1_INT_InterruptHandler)(void) = NULL;
+static void (*_InterruptHandler)(void) = NULL;
 
 /**
  * @ingroup  pinsdriver
@@ -117,7 +118,7 @@ void PINS_Initialize(void)
      ***************************************************************************/
     ANSELA = 0x0EFFUL;
     ANSELB = 0xFFE7UL;
-    ANSELC = 0x3F27UL;
+    ANSELC = 0x3FE7UL;
     ANSELD = 0xFC00UL;
     ANSELE = 0x0000UL;
     ANSELF = 0x0001UL;
@@ -139,11 +140,16 @@ void PINS_Initialize(void)
     /*******************************************************************************
     * Interrupt On Change: negative
     *******************************************************************************/
+    CNEN1Bbits.CNEN1B3 = 1; //Pin : RB3; 
+    /*******************************************************************************
+    * Interrupt On Change: negative
+    *******************************************************************************/
     CNEN1Abits.CNEN1A8 = 1; //Pin : RA8; 
 
     /****************************************************************************
      * Interrupt On Change: flag
      ***************************************************************************/
+    CNFBbits.CNFB3 = 0;    //Pin : 
     CNFAbits.CNFA8 = 0;    //Pin : XPRO1_INT
 
     /****************************************************************************
@@ -151,15 +157,25 @@ void PINS_Initialize(void)
      ***************************************************************************/
     CNCONAbits.CNSTYLE = 1; //Config for PORTA
     CNCONAbits.ON = 1; //Config for PORTA
+    CNCONBbits.CNSTYLE = 1; //Config for PORTB
+    CNCONBbits.ON = 1; //Config for PORTB
 
     /* Initialize IOC Interrupt Handler*/
     XPRO1_INT_SetInterruptHandler(&XPRO1_INT_CallBack);
+    _SetInterruptHandler(&_CallBack);
 
     /****************************************************************************
      * Interrupt On Change: Interrupt Enable
      ***************************************************************************/
     IFS3bits.CNAIF = 0; //Clear CNAI interrupt flag
     IEC3bits.CNAIE = 1; //Enable CNAI interrupt
+    IFS3bits.CNBIF = 0; //Clear CNBI interrupt flag
+    IEC3bits.CNBIE = 1; //Enable CNBI interrupt
+}
+
+void __attribute__ ((weak)) _CallBack(void)
+{
+
 }
 
 void __attribute__ ((weak)) XPRO1_INT_CallBack(void)
@@ -172,6 +188,13 @@ void XPRO1_INT_SetInterruptHandler(void (* InterruptHandler)(void))
     IEC3bits.CNAIE = 0; //Disable CNAI interrupt
     XPRO1_INT_InterruptHandler = InterruptHandler; 
     IEC3bits.CNAIE = 1; //Enable CNAI interrupt
+}
+
+void _SetInterruptHandler(void (* InterruptHandler)(void))
+{ 
+    IEC3bits.CNBIE = 0; //Disable CNBI interrupt
+    _InterruptHandler = InterruptHandler; 
+    IEC3bits.CNBIE = 1; //Enable CNBI interrupt
 }
 
 /* Interrupt service function for the CNAI interrupt. */
@@ -197,5 +220,30 @@ void __attribute__ (( interrupt, no_auto_psv )) _CNAInterrupt (void)
     
     // Clear the flag
     IFS3bits.CNAIF = 0;
+}
+
+/* Interrupt service function for the CNBI interrupt. */
+/* cppcheck-suppress misra-c2012-8.4
+*
+* (Rule 8.4) REQUIRED: A compatible declaration shall be visible when an object or 
+* function with external linkage is defined
+*
+* Reasoning: Interrupt declaration are provided by compiler and are available
+* outside the driver folder
+*/
+void __attribute__ (( interrupt, no_auto_psv )) _CNBInterrupt (void)
+{
+    if(CNFBbits.CNFB3 == 1)
+    {
+        if(_InterruptHandler != NULL) 
+        { 
+            _InterruptHandler(); 
+        }
+        
+        CNFBbits.CNFB3 = 0;  //Clear flag for Pin - 
+    }
+    
+    // Clear the flag
+    IFS3bits.CNBIF = 0;
 }
 

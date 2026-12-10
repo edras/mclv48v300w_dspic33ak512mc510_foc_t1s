@@ -15,7 +15,7 @@
 */
 
 /*
-© [2026] Microchip Technology Inc. and its subsidiaries.
+ï¿½ [2026] Microchip Technology Inc. and its subsidiaries.
 
     Subject to your compliance with these terms, you may use Microchip 
     software and any derivatives exclusively with Microchip products. 
@@ -54,7 +54,7 @@
  *           This allows defining a structure with application specific name using 
  *           the 'Custom Name' field. Application specific name allows the API Portability.
 */
-extern const struct I2C_HOST_INTERFACE I2C1_Host;
+extern const struct I2C_HOST_INTERFACE I2C_Host;
 
 /**
  * @ingroup  i2chostdriver  
@@ -66,42 +66,42 @@ extern const struct I2C_HOST_INTERFACE I2C1_Host;
  * @ingroup  i2chostdriver  
  * @brief    This macro defines the Custom Name for \ref I2C1_Initialize API
  */
-#define I2C1_Host_Initialize I2C1_Initialize
+#define I2C_Host_Initialize I2C1_Initialize
 /**
  * @ingroup  i2chostdriver  
  * @brief    This macro defines the Custom Name for \ref I2C1_Deinitialize API
  */
-#define I2C1_Host_Deinitialize I2C1_Deinitialize
+#define I2C_Host_Deinitialize I2C1_Deinitialize
 /**
  * @ingroup  i2chostdriver  
  * @brief    This macro defines the Custom Name for \ref I2C1_Write API
  */
-#define I2C1_Host_Write I2C1_Write
+#define I2C_Host_Write I2C1_Write
 /**
  * @ingroup  i2chostdriver  
  * @brief    This macro defines the Custom Name for \ref I2C1_Read API
  */
-#define I2C1_Host_Read I2C1_Read
+#define I2C_Host_Read I2C1_Read
 /**
  * @ingroup  i2chostdriver  
  * @brief    This macro defines the Custom Name for \ref I2C1_WriteRead API
  */
-#define I2C1_Host_WriteRead I2C1_WriteRead
+#define I2C_Host_WriteRead I2C1_WriteRead
 /**
  * @ingroup  i2chostdriver  
  * @brief    This macro defines the Custom Name for \ref I2C1_TransferSetup API
  */
-#define I2C1_Host_TransferSetup I2C1_TransferSetup
+#define I2C_Host_TransferSetup I2C1_TransferSetup
 /**
  * @ingroup  i2chostdriver  
  * @brief    This macro defines the Custom Name for \ref I2C1_ErrorGet API
  */
-#define I2C1_Host_ErrorGet I2C1_ErrorGet
+#define I2C_Host_ErrorGet I2C1_ErrorGet
 /**
  * @ingroup  i2chostdriver  
  * @brief    This macro defines the Custom Name for \ref I2C1_CallbackRegister API
  */
-#define I2C1_Host_CallbackRegister I2C1_CallbackRegister
+#define I2C_Host_CallbackRegister I2C1_CallbackRegister
 
 /**
  * @ingroup  i2chostdriver
